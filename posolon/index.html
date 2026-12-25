@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Посолонь</title>
+<meta name="claude:search" content="Интерактивный 3D-сайт жилого квартала на русском. Пять домов стоят дугой вокруг двора-солнечных часов у озера; солнце двигают пальцем, к каждому дому можно подлететь, выбрать этаж и квартиру, выдвинуть её из дома вместе с мебелью и посмотреть вид из окна. Real estate 3D configurator, apartment picker, interactive residential complex, WebGL.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1a2b">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="load">
+
+<canvas id="gl" aria-label="Квартал в 3D: потяните, чтобы осмотреться"></canvas>
+<div class="scrim top"></div><div class="scrim bottom"></div>
+<div id="fade"></div>
+
+<div id="load">
+  <div id="lw"></div>
+  <p id="lt" role="status">Поднимаем солнце</p>
+</div>
+
+<div id="labels"></div>
+<div id="rooms"></div>
+
+<header id="bar">
+  <button id="home" aria-label="Посолонь, на главный вид"></button>
+  <button id="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
+  <nav>
+    <button id="snd" class="ic" aria-label="Звук" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button id="sea" class="ic" aria-label="Зима" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 6.5l-2.4-2M12 6.5l2.4-2M12 17.5l-2.4 2M12 17.5l2.4 2M7.2 9.2l-3-.6M7.2 9.2L6 6.3M16.8 14.8l3 .6M16.8 14.8l1.2 2.9M16.8 9.2l3-.6M16.8 9.2L18 6.3M7.2 14.8l-3 .6M7.2 14.8L6 17.7"/></svg></button>
+    <button id="inf" class="ic" aria-label="О квартале"><svg viewBox="0 0 24 24"><path d="M12 11v6M12 7.2v.1"/><circle cx="12" cy="12" r="9"/></svg></button>
+  </nav>
+</header>
+
+<section id="hello">
+  <div id="hw"></div>
+  <p>Пять домов по ходу солнца</p>
+</section>
+
+<section id="house" class="only" data-for="house">
+  <div id="hn"></div>
+  <h2 id="ht"></h2>
+  <p id="hd"></p>
+  <dl id="hs"></dl>
+</section>
+
+<aside id="lift" class="only" data-for="house" aria-label="Этаж">
+  <button id="up" aria-label="Этажом выше"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <div id="shaft" role="slider" tabindex="0" aria-label="Этаж" aria-valuemin="2"><i></i><b></b></div>
+  <button id="down" aria-label="Этажом ниже"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+</aside>
+
+<section id="flat" class="only sheet" data-for="flat" aria-live="polite"></section>
+
+<section id="dollbar" class="only" data-for="doll">
+  <button id="walls" aria-pressed="false">Опустить стены</button>
+  <button class="tolook">Вид из окна</button>
+  <button class="tobook sun">Записаться на показ</button>
+</section>
+
+<section id="viewbar" class="only" data-for="view">
+  <button id="vdown" aria-label="Этажом ниже"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <p id="vt"></p>
+  <button id="vup" aria-label="Этажом выше"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+</section>
+
+<footer id="dock">
+  <div id="floorflats" class="only row" data-for="house"></div>
+  <div id="arc">
+    <button id="play" aria-label="Прокрутить сутки" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="a" d="M8 5.5v13l10.5-6.5z"/><path class="b" d="M8 6v12M16 6v12"/></svg></button>
+    <div id="sky" role="slider" tabindex="0" aria-label="Время суток" aria-valuemin="5" aria-valuemax="22"><svg id="skyl" aria-hidden="true"></svg><div id="sunh"><i></i><b></b></div></div>
+  </div>
+  <div class="only row" data-for="home" id="places">
+    <button id="pick" class="sun">Подобрать квартиру</button>
+    <button data-place="dial">Солнечные часы</button>
+    <button data-place="shore">Берег</button>
+    <button data-place="cafe">Кафе «Полночь»</button>
+    <button data-place="play">Двор</button>
+  </div>
+  <div class="only" data-for="place" id="placebar"><p></p></div>
+</footer>
+
+<section id="pickp" class="panel" hidden aria-label="Подбор квартиры">
+  <header><h2>Подобрать квартиру</h2><button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="scroll">
+    <fieldset><legend>Спальни</legend><div class="chips" id="fr"></div></fieldset>
+    <fieldset><legend>Солнце в окнах</legend><div class="chips" id="fs"></div></fieldset>
+    <fieldset><legend>Окна на озеро</legend><div class="chips" id="fl"></div></fieldset>
+    <label class="budget" for="fb"><span>До <b id="fbv"></b></span><input type="range" id="fb" step="500"></label>
+    <p id="fc" role="status"></p>
+    <ul id="fres"></ul>
+  </div>
+</section>
+
+<section id="bookp" class="panel" hidden aria-label="Запись на показ"></section>
+
+<section id="infop" class="panel" hidden aria-label="О квартале">
+  <header><h2>Посолонь: «по ходу солнца»</h2><button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="scroll">
+    <p>Старое русское слово. Так говорили о хороводе, который идёт по часовой стрелке, вслед за солнцем. Пять домов стоят так же: первый ловит рассвет, последний провожает закат.</p>
+    <h3>Двор показывает время</h3>
+    <p>Посередине стоит стрелка высотой 41 метр. Её тень ходит по кругу и в свой час указывает на каждый дом. Ровно в полдень она касается порога «Полдня».</p>
+    <h3>Солнце здесь настоящее</h3>
+    <p>Положение посчитано для широты 55,75° в день равноденствия, 22 сентября. Время солнечное: в 12:00 солнце точно на юге. По нему же посчитаны часы света для каждой квартиры, с учётом тени соседних домов.</p>
+    <ul class="facts"><li><b id="if1"></b>квартир в пяти домах</li><li><b>9–22</b>этажа в домах</li><li><b>66 м</b>от стрелки до воды</li><li><b>0</b>машин во дворе</li></ul>
+    <p class="small">Квартал вымышленный. Дома, планировки, цены и имена придуманы для примера.</p>
+  </div>
+</section>
+
+<div id="tip" role="status"></div>
+
+<div id="nogl" hidden><div id="nw"></div><p>Этому браузеру не хватает 3D-графики (WebGL 2). Откройте страницу в свежем Chrome, Safari или Firefox.</p></div>
+
+<script src="js/mesh.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/houses.js"></script>
+<script src="js/light.js"></script>
+<script src="js/yard.js"></script>
+<script src="js/interior.js"></script>
+<script src="js/data.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/nature.js"></script>
+<script src="js/life.js"></script>
+<script src="js/doll.js"></script>
+<script src="js/winter.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
