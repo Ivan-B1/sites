@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Бутон</title>
+<meta name="description" content="Связанный чай, который раскрывается в цветок. Девять граммов, четыре минуты, три заварки.">
+<meta name="claude:search" content="Рекламный сайт связанного чая на русском. Страницу листают: слово сплетено из чайных листьев, объёмный шарик летит на зрителя и раскрывается в цветок, цветок раскладывается на слои, шарик падает в стеклянный чайник и распускается в воде, дальше весы, циферблат и стеклянная чаша, три вкуса со своим цветом мира и банка, которую собираешь сам. В конце таймер заварки, где цветок открывается вместе с твоим. Blooming tea product site, 3D scroll storytelling, WebGL.">
+<meta name="theme-color" content="#06140a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="load" role="status" aria-label="Загрузка">
+  <svg id="skein" viewBox="-104 -104 208 208" aria-hidden="true"><path pathLength="100"/></svg><b>0</b>
+</div>
+<script>
+// a thread wound round a ball: the line is ready before anything else has arrived
+{ let d = ''; for (let i = 0; i <= 900; i++) { const t = i / 900, a = t * 6.2832 * 17, tilt = t * 2.9 + .35, spin = t * 5.1; let x = Math.cos(a), y = Math.sin(a) * Math.cos(tilt), z = Math.sin(a) * Math.sin(tilt); const u = x * Math.cos(spin) + z * Math.sin(spin); d += (i ? 'L' : 'M') + (u * 100).toFixed(1) + ' ' + (y * 100).toFixed(1); } document.querySelector('#skein path').setAttribute('d', d); }
+</script>
+
+<header id="nav">
+  <a class="name" href="#top">Бутон</a>
+  <nav aria-label="Разделы"><a href="#inside">Что внутри</a><a href="#brew">Заварка</a><a href="#kinds">Вкусы</a></nav>
+  <button id="music" type="button" aria-pressed="false" aria-label="Включить музыку"><i></i><i></i><i></i><i></i></button>
+  <a class="btn" href="#order">Заказать</a>
+</header>
+<div id="thread" aria-hidden="true"></div><div id="veil" aria-hidden="true"></div>
+
+<div id="stage" aria-hidden="true">
+  <div id="pot"><img src="img/plate-a.webp" alt=""><img id="plb" src="img/plate-b.webp" alt=""><canvas id="film" width="720" height="1279"></canvas></div>
+  <div id="word"><img src="img/l0.webp" alt=""><img src="img/l1.webp" alt=""><img src="img/l2.webp" alt=""><img src="img/l3.webp" alt=""><img src="img/l4.webp" alt=""></div>
+  <div id="macro"><img data-src="img/macro.webp" alt=""></div>
+  <div id="pale"><div id="rail">
+    <svg id="trace"><path/></svg>
+    <div class="scale"><i></i><p><output>0,0</output> г</p></div>
+    <svg class="dial" viewBox="-124 -124 248 248"></svg>
+    <img class="flat" id="flat1" data-src="img/c4.webp" alt=""><img class="flat" id="flat2" data-src="img/c3.webp" alt="">
+  </div></div>
+  <div class="world" data-k="kal"></div><div class="world" data-k="ama"></div><div class="world" data-k="zha"></div><div class="world" data-k="pour"></div>
+  <div id="desk"><i></i><i></i><i></i></div>
+</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main>
+<section id="top" style="--h:120">
+  <div class="pin turn"><h1 class="hid">Бутон, чай, который раскрывается в цветок</h1>
+    <p class="lead" data-t="-1,.5">Чай, который раскрывается в&nbsp;цветок.</p>
+    <p class="hint" data-t="-1,.4">Покрути шарик или&nbsp;нажми</p>
+  </div>
+</section>
+
+<section id="ball" style="--h:160">
+  <div class="pin turn"><div class="say" data-t="-.25,1.02"><h2>С виду просто шарик.</h2><p>Девять граммов зелёного чая. Скручен вручную и перевязан ниткой.</p></div></div>
+</section>
+
+<section id="inside" style="--h:240">
+  <div class="pin turn"><h2 class="cap" data-t=".16,.9">А внутри букет.</h2>
+    <ul id="tags"><li><b>Календула</b> сердцевина</li><li><b>Амарант</b> венчик вокруг</li><li><b>Нить</b> держит форму</li><li><b>Зелёный чай</b> обёртка</li></ul></div>
+</section>
+
+<section id="brew" style="--h:360">
+  <div class="pin">
+    <h2 class="cap" data-t=".08,.3">Теперь вода.</h2>
+    <h2 class="cap" data-t=".36,.6">Не торопись.</h2>
+    <h2 class="cap big" data-t=".8,1.05">Распустился.</h2>
+    <dl id="meter" data-t=".16,1.05"><div><dt>Вода</dt><dd>90&nbsp;°C</dd></div><div><dt>Прошло</dt><dd id="clock">0:00</dd></div></dl>
+  </div>
+</section>
+
+<section id="close" style="--h:160">
+  <div class="pin"><div class="say" data-t=".05,1.2"><h2>Лепестки расправились.</h2><p>Календулу и амарант сушат целиком. Горячая вода возвращает им объём.</p></div></div>
+</section>
+
+<section id="facts" style="--h:480">
+  <div class="pin"><h2 class="hid">Один бутон на весь вечер</h2><div class="track">
+    <article><b>9&nbsp;г</b><p>весит бутон.<br>Он сам себе порция.</p></article>
+    <article><b>4&nbsp;мин</b><p>уходит на то, чтобы он раскрылся.</p></article>
+    <article><b>3&nbsp;раза</b><p>можно долить горячую воду. С&nbsp;каждым разом вкус мягче.</p><span id="drops" aria-hidden="true"><i></i><i></i><i></i></span></article>
+  </div></div>
+</section>
+
+<section id="kinds" style="--h:320">
+  <div class="pin">
+    <article data-t="-.12,.29"><h2>Календула</h2><p>Тёплая, с медовой ноткой. Настой цвета янтаря.</p></article>
+    <article data-t=".36,.62"><h2>Амарант</h2><p>Мягкий и почти сладкий. Самый яркий из трёх.</p></article>
+    <article data-t=".7,1.3"><h2>Жасмин</h2><p>Белый цветок и лёгкий запах летнего вечера.</p></article>
+    <div class="acts" data-t="-.1,1.2"><div id="dots" role="group" aria-label="Вкусы"><button type="button" data-k="0">Календула</button><button type="button" data-k="1">Амарант</button><button type="button" data-k="2">Жасмин</button></div><a class="btn" id="pick" href="#order">Выбрать</a></div>
+  </div>
+</section>
+
+<section id="pour" style="--h:150">
+  <div class="pin"><h2 class="cap low" data-t="-.4,1.2">Осталось налить.</h2></div>
+</section>
+
+<section id="order" style="--h:260">
+  <div class="pin"><form id="form">
+    <h2>Собери свою банку.</h2>
+    <div class="shelf turn" role="img" aria-label="Банка чая «Бутон», её можно покрутить"></div>
+    <div class="panel">
+      <fieldset><legend class="hid">Вкус</legend>
+        <label><input type="radio" name="k" value="0" checked><i style="--c:#f59a1c"></i>Календула</label>
+        <label><input type="radio" name="k" value="1"><i style="--c:#d62a8c"></i>Амарант</label>
+        <label><input type="radio" name="k" value="2"><i style="--c:#f2f1e6"></i>Жасмин</label></fieldset>
+      <div class="row"><div class="qty"><button type="button" id="less" aria-label="Меньше">−</button><output id="q" aria-live="polite">3</output><button type="button" id="more" aria-label="Больше">+</button></div><span id="sum">960 ₽</span></div>
+      <button class="btn wide" id="buy">Заказать</button><p id="done" role="status">Доставка бесплатная, привезём за два дня.</p>
+    </div>
+  </form></div>
+</section>
+
+<section id="after">
+  <div id="timer">
+    <canvas id="bud" width="420" height="420" role="img" aria-label="Цветок раскрывается вместе с таймером"></canvas>
+    <div><h2>Заварим вместе.</h2><p>Залей бутон водой и запусти таймер. Цветок на экране откроется вместе с&nbsp;твоим.</p>
+      <div class="go"><b id="left" role="timer">4:00</b><button class="btn" type="button" id="go">Запустить</button></div></div>
+  </div>
+  <div class="faq">
+    <details><summary>Как заварить</summary><p>Положи бутон в прозрачный чайник на 300 мл, залей водой около 90 °C и подожди 4 минуты.</p></details>
+    <details><summary>Можно ли залить ещё раз</summary><p>Да, до трёх раз. Подливай, когда в чайнике остаётся половина.</p></details>
+    <details><summary>Какой чайник нужен</summary><p>Любой стеклянный. В обычном вкус тот же, но цветка не видно.</p></details>
+    <details><summary>Сколько хранится</summary><p>Полтора года в закрытой банке. Держи её подальше от плиты и специй: чай впитывает запахи.</p></details>
+  </div>
+  <footer><a class="sign" href="#top" aria-label="Бутон, наверх"><img src="img/l0.webp" loading="lazy" alt="" style="width:24.91%"><img src="img/l1.webp" loading="lazy" alt="" style="width:25.40%"><img src="img/l2.webp" loading="lazy" alt="" style="width:23.12%"><img src="img/l3.webp" loading="lazy" alt="" style="width:27.19%"><img src="img/l4.webp" loading="lazy" alt="" style="width:26.65%"></a><p>Демо-проект. Марка, цены и условия придуманы, заказы никуда не уходят. Фото и видео чая созданы нейросетями.</p></footer>
+</section>
+</main>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

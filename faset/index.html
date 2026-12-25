@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Фасет</title>
+<meta name="claude:search" content="Рекламный сайт шоколадных конфет, огранённых как камни, на русском. Страницу листают: свет ходит по граням конфеты на красном бархате, бархат помнит палец, конфета разлетается на грани и слои, разрезается пополам, меняет вкус грань за гранью и тает под пальцем. В конце коробка на девять конфет, которую собираешь сам, с надписью золотом на крышке. Luxury chocolate product site, 3D scroll storytelling, WebGL.">
+<meta name="description" content="Шоколадные конфеты с огранкой: малина, фисташка, солёная карамель. Соберите коробку на девять и подпишите крышку.">
+<meta name="theme-color" content="#0b0103">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="load" role="status" aria-label="Загрузка"><svg viewBox="-104 -104 208 208" aria-hidden="true"></svg><b>0</b></div>
+<script>
+// a rose cut seen from above: six facets round the point, eighteen below. It fills with light as the page arrives, and later marks how far you have read
+{ const P = (r, a) => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)], T = []; for (let i = 0; i < 6; i++) T.push([[0, 0], P(40, i * 60), P(40, i * 60 + 60)]); for (let i = 0; i < 6; i++) { const a = i * 60; T.push([P(40, a), P(100, a + 15), P(100, a - 15)], [P(40, a), P(40, a + 60), P(100, a + 15)], [P(40, a + 60), P(100, a + 45), P(100, a + 15)]); }
+  self.ROSE = T.map(t => `<path d="M${t.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z"/>`).join(''); document.querySelector('#load svg').innerHTML = ROSE; }
+</script>
+
+<header id="nav">
+  <a class="name" href="#top"><svg id="mark" viewBox="-104 -104 208 208" aria-hidden="true"></svg>Фасет</a>
+  <nav aria-label="Разделы"><a href="#inside">Внутри</a><a href="#taste">Вкусы</a><a href="#stuff">Состав</a></nav>
+  <button id="music" type="button" aria-pressed="false" aria-label="Включить музыку"><i></i><i></i><i></i><i></i></button>
+  <a class="btn" href="#box">Собрать коробку</a>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="still" aria-hidden="true"></div>
+
+<main>
+<section id="top" style="--h:150"><div class="pin rub">
+  <h1 class="hid">Фасет, шоколадные конфеты с огранкой</h1>
+  <p class="lead" data-t="-1,.62">Шоколад, огранённый как&nbsp;камень.</p>
+  <p class="hint" data-t="-1,.5"><span class="t">Проведите пальцем по&nbsp;бархату</span><span class="m">Проведите курсором по&nbsp;бархату</span></p>
+</div></section>
+
+<section id="macro" style="--h:165"><div class="pin">
+  <h2 class="low" data-t="-.22,.30">Сначала её просто рассматривают.</h2>
+  <h2 class="low" data-t=".42,1.1">Потом становится жалко&nbsp;есть.</h2>
+</div></section>
+
+<section id="inside" style="--h:640"><div class="pin">
+  <div class="cap" data-t="-.03,.125"><h2>Сорок четыре грани и&nbsp;ровное дно.</h2><p>Покрутите её, она не&nbsp;липнет.</p></div>
+  <h2 class="cap" data-t=".145,.335">Снимем их&nbsp;все.</h2>
+  <ul id="layers"><li><b>Золото</b><span>съедобное, E175</span></li><li><b>Скорлупа</b><span>44&nbsp;грани, до 2&nbsp;мм</span></li><li><b>Ганаш</b><span>сливки и&nbsp;шоколад</span></li><li><b>Малина</b><span>пюре с&nbsp;косточками</span></li><li><b>Ещё ганаш</b><span>чтобы таяло дольше</span></li><li><b>Дно</b><span>64% какао</span></li></ul>
+  <h2 class="cap" data-t=".70,.845">И&nbsp;соберём обратно.</h2>
+  <h2 class="cap" data-t=".87,.975">А&nbsp;теперь разрежем.</h2>
+</div></section>
+
+<section id="halves" style="--h:150"><div class="pin rub">
+  <div class="cap" data-t="-.8,.66"><h2>Вот так внутри.</h2><p>Скорлупа тоньше двух миллиметров. Она хрустнет один раз, дальше всё тает.</p></div>
+</div></section>
+
+<section id="taste" style="--h:420"><div class="pin rub">
+  <div id="pick" role="radiogroup" aria-label="Вкус"></div>
+  <article data-k="0"><h2>Рубин</h2><p>Малина и&nbsp;тёмный шоколад. Сначала кисло, потом долго сладко.</p></article>
+  <article data-k="1"><h2>Изумруд</h2><p>Фисташковое пралине. Перетёрто не&nbsp;до&nbsp;конца, чтобы хрустело.</p></article>
+  <article data-k="2"><h2>Янтарь</h2><p>Карамель варят, пока не&nbsp;станет цвета янтаря. И&nbsp;только тогда солят.</p></article>
+</div></section>
+
+<section id="melt" style="--h:240"><div class="pin">
+  <div class="cap" data-t=".16,.86"><h2 id="mt">Тает при&nbsp;34°.</h2><p id="mp">Палец почти такой&nbsp;же тёплый. Прижмите конфету и&nbsp;подождите.</p></div>
+  <button id="hold" type="button" aria-label="Прижать конфету, чтобы она растаяла"></button>
+  <output id="deg" data-t=".16,.9">20°</output>
+</div></section>
+
+<section id="stuff" style="--h:200"><div class="pin rub">
+  <ul id="notes"><li data-a=".775,.132,0"><b>Малина</b></li><li data-a=".35,.80,2"><b>Фисташка</b></li><li data-a=".37,.178,0"><b>Сусальное золото</b></li><li data-a=".735,.80,1"><b>Морская соль</b></li></ul>
+  <div class="low say" data-t=".22,.88"><h2>Почти весь состав.</h2><p>Не&nbsp;видно только шоколада и&nbsp;сливок. Золото настоящее, его тоже едят: это добавка E175, без вкуса и&nbsp;запаха.</p></div>
+</div></section>
+
+<section id="fly" style="--h:260"><div class="pin">
+  <h2 class="low" data-t=".20,.62">До&nbsp;утра не&nbsp;доживёт ни&nbsp;одна.</h2>
+</div></section>
+
+<section id="box" style="--h:150"><div class="pin rub">
+  <div id="cells" role="group" aria-label="Конфеты в коробке"></div>
+  <form id="form" novalidate>
+    <h2>Соберите свою.</h2>
+    <p id="sum">Нажмите на&nbsp;конфету: вкус сменится.</p>
+    <div id="fill" role="group" aria-label="Заполнить коробку"></div>
+    <label for="gold">Надпись на&nbsp;крышке</label>
+    <input id="gold" type="text" maxlength="18" autocomplete="off" placeholder="Например, Маше">
+    <button class="btn wide" id="buy" type="submit"><span>Заказать</span><span id="cost"></span></button>
+  </form>
+  <div id="done" role="status" hidden><h2>Готово.</h2><p>Это демо, поэтому коробка никуда не&nbsp;поедет. На&nbsp;настоящем сайте здесь была&nbsp;бы оплата.</p><button class="btn" id="again" type="button">Собрать ещё одну</button></div>
+</div></section>
+
+<section id="after">
+  <div class="faq"><h2>Коротко о&nbsp;важном</h2><div>
+    <details open><summary>Сколько хранятся</summary><p>Месяц при 16–18&nbsp;°C. Холодильник не&nbsp;подходит: от&nbsp;влаги глазурь мутнеет.</p></details>
+    <details><summary>Есть&nbsp;ли орехи</summary><p>Да. В&nbsp;«Изумруде» фисташка, в&nbsp;остальных возможны следы орехов. Во&nbsp;всех вкусах есть сливки.</p></details>
+    <details><summary>Как их&nbsp;везут летом</summary><p>В&nbsp;термопакете с&nbsp;холодным элементом. Если на&nbsp;улице выше 25&nbsp;°C, отправляем вечером.</p></details>
+    <details><summary>Почему такая форма</summary><p>Это огранка «роза»: ровное дно и&nbsp;купол из&nbsp;граней. Так гранили алмазы с&nbsp;XVI&nbsp;века.</p></details>
+  </div></div>
+  <footer><a class="sign" href="#top" aria-label="Фасет, наверх"><img src="img/sign.webp" alt="" loading="lazy" width="1928" height="648"></a><p>Демо-проект. Марка, цены и&nbsp;условия придуманы, заказы никуда не&nbsp;уходят. Фото созданы нейросетью.</p></footer>
+</section>
+</main>
+<script src="gl.js"></script>
+<script src="app.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
